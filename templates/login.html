@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="box">
+  <h2>Secure Login</h2>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<p class="err">{{ m }}</p>{% endfor %}{% endwith %}
+  <form method="post">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button>Login</button>
+  </form>
+  <a href="/register">Create account</a>
+</div></body></html>

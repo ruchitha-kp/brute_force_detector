@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="wide">
+  <h1>Security Dashboard <a href="/logout">Logout</a></h1>
+  <div id="alert-bar"></div>
+  <img src="{{ url_for('static', filename='hourly.png') }}">
+  <img src="{{ url_for('static', filename='top_ips.png') }}">
+
+  <h3>Blocked IPs</h3>
+  <table><tr><th>IP</th><th>Until</th><th>Reason</th></tr>
+  {% for b in blocked %}<tr><td>{{b.ip}}</td><td>{{b.blocked_until}}</td><td>{{b.reason}}</td></tr>{% endfor %}</table>
+
+  <h3>ML-flagged suspicious IPs</h3>
+  <table><tr><th>IP</th><th>Total</th><th>Fails</th><th>Users tried</th></tr>
+  {% for s in suspicious %}<tr><td>{{s.ip}}</td><td>{{s.total}}</td><td>{{s.fails}}</td><td>{{s.users}}</td></tr>{% endfor %}</table>
+
+  <h3>Login history</h3>
+  <table><tr><th>User</th><th>IP</th><th>Result</th><th>Time</th></tr>
+  {% for h in history %}<tr class="{{ 'ok' if h.success else 'bad' }}">
+    <td>{{h.username}}</td><td>{{h.ip}}</td><td>{{ 'Success' if h.success else 'Failed' }}</td><td>{{h.timestamp}}</td></tr>{% endfor %}</table>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
